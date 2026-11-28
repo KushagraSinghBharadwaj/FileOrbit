@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output
+dist/
+dist-ssr/
+target/
+src-tauri/target/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Logs and temporary files
+logs/
+*.log
+*.local
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Backups anywhere in the project
+**/*backup*/
+**/*backup*
+*.bak*
+*.before-*
+*.backup*
+
+# Local archives and private notes
+/FileOrbit-Claude-Source.zip
+/FileOrbit-Frontend-Context.txt
+/.gitignore.before-github
+
+# Local root backups
+/_backups/
+/src_backup/
+/index_backup.*
+/package_backup.*
+
+# Old OCR backup resources
+**/resources-ocr-backup/
+
+# Installer/build artifacts
+*.msi
+*.exe
+**/*.image-pdf-clean-*
