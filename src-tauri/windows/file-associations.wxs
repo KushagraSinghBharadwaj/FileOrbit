@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="TARGETDIR">
+      <Component Id="FileOrbitFileAssociations" Guid="*" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities" Name="ApplicationName" Type="string" Value="FileOrbit" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="FileOrbit" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities" Name="ApplicationDescription" Type="string" Value="FileOrbit file conversion application" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities" Name="ApplicationIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="FileOrbit" Type="string" Value="Software\FileOrbit\Capabilities" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="FileOrbit.pdf" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pdf" Type="string" Value="PDF File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pdf\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pdf\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".pdf" Type="string" Value="FileOrbit.pdf" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".pdf" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.doc\OpenWithProgids" Name="FileOrbit.doc" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.doc" Type="string" Value="DOC File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.doc\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.doc\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".doc" Type="string" Value="FileOrbit.doc" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".doc" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.docx\OpenWithProgids" Name="FileOrbit.docx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.docx" Type="string" Value="DOCX File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.docx\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.docx\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".docx" Type="string" Value="FileOrbit.docx" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".docx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.xls\OpenWithProgids" Name="FileOrbit.xls" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xls" Type="string" Value="XLS File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xls\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xls\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".xls" Type="string" Value="FileOrbit.xls" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".xls" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.xlsx\OpenWithProgids" Name="FileOrbit.xlsx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xlsx" Type="string" Value="XLSX File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xlsx\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.xlsx\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".xlsx" Type="string" Value="FileOrbit.xlsx" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".xlsx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.ppt\OpenWithProgids" Name="FileOrbit.ppt" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.ppt" Type="string" Value="PPT File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.ppt\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.ppt\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".ppt" Type="string" Value="FileOrbit.ppt" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".ppt" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pptx\OpenWithProgids" Name="FileOrbit.pptx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pptx" Type="string" Value="PPTX File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pptx\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.pptx\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".pptx" Type="string" Value="FileOrbit.pptx" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".pptx" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.txt\OpenWithProgids" Name="FileOrbit.txt" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.txt" Type="string" Value="Text File" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.txt\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.txt\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".txt" Type="string" Value="FileOrbit.txt" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".txt" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.jpg\OpenWithProgids" Name="FileOrbit.jpg" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpg" Type="string" Value="JPEG Image" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpg\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpg\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".jpg" Type="string" Value="FileOrbit.jpg" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".jpg" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.jpeg\OpenWithProgids" Name="FileOrbit.jpeg" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpeg" Type="string" Value="JPEG Image" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpeg\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.jpeg\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".jpeg" Type="string" Value="FileOrbit.jpeg" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".jpeg" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.png\OpenWithProgids" Name="FileOrbit.png" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.png" Type="string" Value="PNG Image" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.png\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot;,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\FileOrbit.png\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]fileorbit-tauri2.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\FileOrbit\Capabilities\FileAssociations" Name=".png" Type="string" Value="FileOrbit.png" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fileorbit-tauri2.exe\SupportedTypes" Name=".png" Type="string" Value="" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

@@ -13,6 +13,7 @@ It combines a futuristic 3D radial interface with Windows desktop integration fo
 - Native Rust-powered file conversion for supported formats.
 - PDF and image compression.
 - Compact, transparent, always-on-top desktop interface.
+- Single-instance handling for supported files opened through Windows.
 
 ## Technology
 
@@ -34,14 +35,18 @@ It combines a futuristic 3D radial interface with Windows desktop integration fo
 
 Clone the repository:
 
-    git clone https://github.com/KushagraSinghBharadwaj/FileOrbit.git
-    cd FileOrbit
-    npm install
-    npm run tauri dev
+```bash
+git clone https://github.com/KushagraSinghBharadwaj/FileOrbit.git
+cd FileOrbit
+npm install
+npm run tauri dev
+```
 
 Build the desktop application:
 
-    npm run tauri build
+```bash
+npm run tauri build
+```
 
 ## Project Structure
 
@@ -53,7 +58,7 @@ Build the desktop application:
 
 ## Project Status
 
-FileOrbit is actively being developed. The conversion engine, Windows desktop integration, and 3D interface are implemented. Comprehensive testing, release optimization, and Microsoft Store preparation remain in progress.
+The core conversion engine, Windows desktop integration, and 3D interface have been implemented and tested. Release packaging has been built and validated against the project installer-size target. Microsoft Store submission preparation remains in progress.
 
 ## License
 

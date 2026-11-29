@@ -668,7 +668,7 @@ fn selected_bounds_from_dispatch(
     // typical cell proportion if the shell does not report it.
     let mut spacing = windows::Win32::Foundation::POINT { x: 0, y: 0 };
     let spacing_ok = unsafe {
-        folder_view.GetSpacing(Some(&mut spacing as *mut _))
+        folder_view.GetSpacing(&mut spacing as *mut _)
     }
     .is_ok()
         && spacing.x > 0;

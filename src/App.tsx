@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
+import { invoke } from "@tauri-apps/api/core";
 import type { CSSProperties } from "react";
 import RadialWheel from "./components/wheel/RadialWheel";
 import SettingsPanel from "./components/settings/SettingsPanel";
@@ -99,9 +100,89 @@ export default function App() {
   const [outputPath, setOutputPath] = useState<string | null>(null);
 
   useEffect(() => {
-    bridge.getActiveFile()
-      .then(setActiveFile)
-      .catch((error) => console.error("Active file error:", error));
+    let disposed = false;
+    let receivedExternalFile = false;
+    let unlisten: (() => void) | undefined;
+
+    const openPendingFiles = async (): Promise<boolean> => {
+      try {
+        const paths = await invoke<string[]>("take_pending_open_files");
+
+        if (paths.length === 0) {
+          return false;
+        }
+
+        receivedExternalFile = true;
+        setFileError(null);
+        resetConversion();
+        setOpening(true);
+        setActiveFile(null);
+        setSelectedFormat(null);
+
+        try {
+          const file = await invoke<FileInfo>("inspect_file", {
+            path: paths[0],
+          });
+
+          if (disposed) return true;
+
+          setActiveFile(file);
+          await bridge.showOverlay();
+        } catch (error) {
+          if (!disposed) {
+            setFileError(error instanceof Error ? error.message : String(error));
+            try {
+              await bridge.showOverlay();
+            } catch (showError) {
+              console.error("Could not display opened file:", showError);
+            }
+          }
+        } finally {
+          if (!disposed) setOpening(false);
+        }
+
+        return true;
+      } catch (error) {
+        console.error("Could not retrieve pending file paths:", error);
+        return false;
+      }
+    };
+
+    const initialize = async () => {
+      try {
+        const stopListening = await listen("fileorbit://open-files", () => {
+          void openPendingFiles();
+        });
+
+        if (disposed) {
+          stopListening();
+          return;
+        }
+
+        unlisten = stopListening;
+
+        const hadPendingFile = await openPendingFiles();
+
+        if (!hadPendingFile) {
+          bridge.getActiveFile()
+            .then((file) => {
+              if (!disposed && !receivedExternalFile) {
+                setActiveFile(file);
+              }
+            })
+            .catch((error) => console.error("Active file error:", error));
+        }
+      } catch (error) {
+        console.error("File-open listener initialization failed:", error);
+      }
+    };
+
+    void initialize();
+
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
   }, []);
 
   const formats = activeFile
